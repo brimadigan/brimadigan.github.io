@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  BRI MADIGAN — PORTFOLIO WEBSITE (index.html)
+  ============================================================
+  HOW THIS FILE WORKS
+  - HTML = the CONTENT and STRUCTURE of the page.
+  - Styling (colors, fonts, spacing) lives in styles.css.
+  - Anything between <!-- and --> is a COMMENT. Browsers ignore
+    comments, so they're notes to you. Delete them whenever you like.
+
+  HOW TO EDIT
+  1. Open this file in a code editor (VS Code is free).
+  2. Change the text between tags, save, and refresh the page
+     in your browser to see the change.
+  3. Search for "[" to find every placeholder you still need to fill in.
+
+  NAME THIS FILE index.html — hosts look for that exact name
+  to know which page is the homepage.
+  ============================================================
+-->
+<html lang="en">
+
+<!-- The <head> holds info ABOUT the page. Visitors don't see it
+     on the page itself, but Google, LinkedIn and browsers read it. -->
+<head>
+  <meta charset="utf-8">
+
+  <!-- Makes the page scale properly on phones. Always include this. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- The text in the browser tab AND the title Google shows. -->
+  <title>Bri Madigan | Digital Marketing Portfolio</title>
+
+  <!-- The description Google shows under your title in search results.
+       Keep it under ~155 characters. (You know this one from SEO work!) -->
+  <meta name="description" content="Portfolio of Bri Madigan, a digital marketer specializing in web content, CMS management, SEO and product launch pages.">
+
+  <!-- "Open Graph" tags control the preview card when your link is
+       shared on LinkedIn. Upload a 1200x627 image and put its full
+       URL in og:image once your site is live. -->
+  <meta property="og:title" content="Bri Madigan | Digital Marketing Portfolio">
+  <meta property="og:description" content="Web content, CMS, SEO and product launch work for consumer brands.">
+  <meta property="og:image" content="[FULL URL TO A PREVIEW IMAGE, e.g. https://yourname.github.io/images/preview.jpg]">
+
+  <!-- Loads two free fonts from Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+
+  <!-- Connects this page to your stylesheet. The file must be in
+       the same folder as index.html. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- Everything inside <body> is what visitors actually see. -->
+<body>
+
+  <!-- ===================== HEADER / NAVIGATION ===================== -->
+  <!-- href="#work" jumps to the element with id="work" further down. -->
+  <header class="site-header container">
+    <a href="#top" class="logo">Bri Madigan</a>
+    <nav class="nav">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- <main> wraps the main content of the page (good for accessibility). -->
+  <main id="top">
+
+    <!-- ===================== HERO (first thing people see) ===================== -->
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow">Digital Marketing · Web Content · CMS</p>
+        <h1>Organized and detail-oriented by nature. Marketer by trade.</h1>
+        <p class="lead">
+          At Springs Window Fashions, I strengthen brand storytelling through refreshed content and visual assets across 13 websites to create the best experience for customers.
+        </p>
+        <div class="button-row">
+          <a href="#work" class="button button-primary">View my work</a>
+          <!-- Put your resume PDF in the same folder, named Bri-Madigan-Resume.pdf.
+               The "download" attribute makes the browser download it. -->
+          <a href="Bri-Madigan-Resume.pdf" class="button button-outline" download>Download resume</a>
+        </div>
+      </div>
+
+      <!-- PHOTO: replace this whole <div> with:
+           <img class="headshot" src="images/headshot.jpg" alt="Bri Madigan">
+           "alt" text describes the image for screen readers and SEO. -->
+      <img class="headshot" src="images/headshot.jpg" alt="Bri Madigan">
+    </section>
+
+    <!-- ===================== STATS BAR ===================== -->
+    <section class="stats">
+      <div class="container stats-grid">
+        <div>
+          <p class="stat-number">13</p>
+          <p class="stat-label">websites managed in Optimizely, 1 Java/JSP enterprise web application maintained through Eclipse</p>
+        </div>
+        <div>
+          <p class="stat-number">5</p>
+          <p class="stat-label">consumer brands: Graber, SunSetter, Bali, PowerShades, Horizons</p>
+        </div>
+        <div>
+          <p class="stat-number">2</p>
+          <p class="stat-label">Product launches supported</p>
+        </div>
+        <div>
+          <p class="stat-number">Dec 2026</p>
+          <p class="stat-label">B.S. Business, Marketing, Edgewood University</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SELECTED WORK ===================== -->
+    <!-- Each <article class="card"> is one project. To add a project,
+         copy a whole <article>...</article> block and paste it below.
+         To remove one, delete its whole block. -->
+    <section id="work" class="section container">
+      <p class="eyebrow">Selected work</p>
+      <h2>Projects I'm proud of</h2>
+
+      <div class="card-grid">
+
+        <article class="card">
+  <img class="card-image" src="images/springs-brand-websites.jpg" alt="Graber, SunSetter, Bali and PowerShades brand logos">
+  <div class="card-body">
+    <p class="card-tag">Springs Window Fashions</p>
+    <h3>Multi-brand website content management</h3>
+    <p>Update copy, imagery and links across 4 residential and 4 dealer websites, keeping product information, promotions and navigation accurate and consistent.</p>
+    <p class="card-result"><strong>Result:</strong> Completed 60+ content updates across 8 websites since June 2026</p>
+  </div>
+</article>
+
+        <article class="card">
+          <img class="card-image" src="images/new-product-page-design.png" alt="Graber product page I built for the drapery hardware launch">
+          <div class="card-body">
+            <p class="card-tag">Springs Window Fashions</p>
+            <h3>New product page design & development</h3>
+            <p>Built and updated web pages to support new product launches, from page hierarchy to imagery and copy.</p>
+            <p class="card-result"><strong>Result:</strong> Managed 2 product launches: Graber Drapery Hardware and the Bond Home app</p>
+            <!-- <a href="#work" class="card-link">Read the case study →</a> -->
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/graber-costco-promo-slider.png" alt="Promotional slider I designed for the Graber Costco website">
+          <div class="card-body">
+            <p class="card-tag">Springs Window Fashions</p>
+            <h3>Promo banners &amp; homepage sliders</h3>
+            <!-- Note: "&amp;" is how you write "&" in HTML. -->
+            <p>Designed and published seasonal promotional banners and sliders that point shoppers to current offers.</p>
+            <p class="card-result"><strong>Result:</strong> Designed 10+ banners and sliders across 4 dealer websites since June 2026</p>
+            <!-- <a href="#work" class="card-link">Read the case study →</a> -->
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/graber-blog-design-a-relaxing-space.png" alt="Graber blog post: How to Design a Relaxing Space: 8 Calming Ideas with Color, Light, Texture, and Technology">
+          <div class="card-body">
+            <p class="card-tag">Springs Window Fashions</p>
+            <h3>SEO & GEO blog optimization</h3>
+            <p>Refreshed Graber blogs by adding numbered sections, bulleted lists, tables, bolded keywords, and updated imagery for clearer hierarchy and easier scanning by readers and search engines.</p>
+            <p class="card-result"><strong>Result:</strong> Applied this format across 18 Graber blogs</p>
+            <!-- <a href="#work" class="card-link">Read the case study →</a> -->
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/rock-county-capstone-team.jpg" alt="Capstone team with Rock County Historical Society staff in front of the Lincoln-Tallman House">
+          <div class="card-body">
+            <p class="card-tag">Business Capstone Class</p>
+            <h3>Pilot gift shop for the Rock County Historical Society</h3>
+            <p>Four-person team developing gift shop products and holiday bundles. I led the product list, pricing and bundle strategy.</p>
+            <p class="card-result"><strong>Result:</strong> Presented recommendations to the Executive Director, Events &amp; Operations Manager and two board members. RCHS plans to open the gift shop in March 2027.</p>
+            <!-- <a href="#work" class="card-link">Read the case study →</a> -->
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="images/dealerops-retrieval-time-maroon.jpg" alt="DealerOps Consulting: document retrieval time reduced from 10 minutes to under 1 minute">
+          <div class="card-body">
+            <p class="card-tag">Entrepreneurship</p>
+            <h3>DealerOps Consulting Entrepreneurial Venture</h3>
+            <p>Built a full business plan for a dealership documentation consulting firm using the New Business Road Test framework</p>
+            <p class="card-result"><strong>Result:</strong> Implemented a standardized filing system at Bergstrom Chevrolet of Madison, cutting document retrieval time from about 10 minutes to under 1 minute.</p>
+            <!-- <a href="#work" class="card-link">Read the case study →</a> -->
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section container about">
+      <div class="about-heading">
+        <p class="eyebrow">About me</p>
+        <h2>Structured, detail-oriented, and happiest when things are finished well.</h2>
+      </div>
+      <div class="about-text">
+        <p>I'm Bri, a marketing student at Edgewood University graduating in December 2026 and a Digital Marketing Intern at Springs Window Fashions. My day-to-day is about improving the user experience across a variety of consumer and dealer websites.</p>
+        <p>What drives me is bringing clarity, order and completion to the people and projects around me. I'm the steady, dependable teammate who holds my work to a high standard, keeps things calm when timelines get tight, and always follows through. I do my best work when there's a clear goal, and I find the most fulfillment in helping my team succeed.</p>
+        <p>Outside of work, I serve on United Way of Dane County's LINC for Young Professionals Committee and am a member of Springs Window Fashions' Women's Initiative Network and Wellness employee resource groups.</p>
+
+        <!-- A <ul> is an unordered list; each <li> is one item.
+             CSS turns these into the rounded "pill" tags. -->
+        <ul class="skills">
+          <li>Brand storytelling</li>
+          <li>Optimizely / Episerver CMS</li>
+          <li>SEO &amp; GEO</li>
+          <li>HTML</li>
+          <li>Web content management</li>
+          <li>User experience</li>
+          <li>Banner &amp; slider design</li>
+          <li>Copywriting</li>
+          <li>CSS</li>
+          <li>Web page design & development</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section id="experience" class="section container">
+      <p class="eyebrow">Experience</p>
+      <h2>Where I've worked</h2>
+
+ <div class="jobs">
+        <div class="job">
+          <p class="job-dates">Jan 2027 – Present</p>
+          <div>
+            <h3>Experiential Marketing Specialist</h3>
+            <p class="job-org">Springs Window Fashions</p>
+            <p>Lead the sample book program for Springs Window Fashions' dealer brands, partnering with Creative Services, Product Management and Supply Chain to deliver on-brand selling tools that support product launches, from concept through retirement.</p>
+          </div>
+        </div>
+
+      <div class="jobs">
+        <div class="job">
+          <p class="job-dates">Jun 2026 – Dec 2026</p>
+          <div>
+            <h3>Digital Marketing Specialist Intern</h3>
+            <p class="job-org">Springs Window Fashions</p>
+            <p>Strengthen brand storytelling by updating visual assets and copy, creating promotional banners and sliders, designing pages for product launches, and optimizing blog content for SEO and GEO.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="job-dates">Jun 2025 – Dec 2026</p>
+          <div>
+            <h3>Cutting Edge Program Mentor</h3>
+            <p class="job-org">Edgewood University</p>
+            <p>Mentored four neurodivergent students while adapting my approach to each student's needs as they build independent living skills like cooking, laundry and cleaning.</p>
+            <a href="recommendation-letter.pdf" target="_blank" rel="noopener" class="card-link">Read my letter of recommendation →</a>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="job-dates">Aug 2025 – Jun 2026</p>
+          <div>
+            <h3>Statistics Tutor</h3>
+            <p class="job-org">Edgewood University</p>
+            <p>Provided one-on-one support to help students improve their grades, confidence and understanding. Partnered with peer tutors to host a campus-wide study event attended by 200+ students.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <p class="job-dates">May – Aug 2025</p>
+          <div>
+            <h3>Marketing Intern</h3>
+            <p class="job-org">Girl Scouts of Badgerland Wisconsin</p>
+            <p>Created social media content, targeted email campaigns, print collateral and photo and video assets, and wrote a press release spotlighting member achievements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="contact">
+  <div class="container contact-cta">
+    <p class="contact-eyebrow">Interested in what you see?</p>
+    <h2>Let's connect!</h2>
+    <div class="button-row contact-buttons">
+      <a href="mailto:bmadigan478@gmail.com" class="button button-outline-light">Email me</a>
+      <a href="https://www.linkedin.com/in/..." target="_blank" rel="noopener" class="button button-outline-light">LinkedIn</a>
+      <a href="Bri-Madigan-Resume.pdf" download class="button button-outline-light">Download resume</a>
+    </div>
+    <p class="contact-email">or reach me at bmadigan478@gmail.com</p>   <!-- ADD THIS LINE -->
+  </div>
+</section>
+
+  </main>
+
+  <footer class="container footer">
+    <p>© 2026 Brianna Madigan</p>
+  </footer>
+
+</body>
+</html>

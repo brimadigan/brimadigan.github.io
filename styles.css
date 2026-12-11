@@ -1,0 +1,555 @@
+/*
+  ============================================================
+  BRI MADIGAN — PORTFOLIO STYLES (styles.css)
+  ============================================================
+  HOW CSS WORKS
+  A "rule" picks elements and says how they should look:
+
+      selector {
+        property: value;
+      }
+
+  - A selector like  h1        styles every <h1>.
+  - A selector like  .card     styles every element with class="card".
+  - A selector like  #work     styles the one element with id="work".
+
+  Comments in CSS look like this one: slash-star ... star-slash.
+  ============================================================
+*/
+
+
+/* ---------- 1. YOUR COLORS & FONTS (change these first!) ----------
+   These are "CSS variables." Define a value once here, then use it
+   everywhere with var(--name). Change --accent below and every
+   button, link and label updates at once. */
+:root {
+  --accent: #550000;        /* main brand color (deep maroon) */
+  --accent-dark: #3A0000;   /* darker version for hover effects */
+  --ink: #1B1B1F;           /* main text color (near-black) */
+  --muted: #4A4A52;         /* secondary text (gray) */
+  --background: #F7F7F4;    /* page background (warm off-white) */
+  --card: #FFFFFF;          /* card background */
+  --line: #D5D9D5;          /* borders and dividers */
+  --placeholder: #ECE6E4;   /* gray boxes where images will go */
+
+  --font-heading: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+
+/* ---------- 2. PAGE BASICS ---------- */
+
+/* Makes width/height include padding and borders — easier math. */
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling when you click the menu links. */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+/* Makes any real image you add shrink to fit its box. */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* .container keeps content from stretching too wide on big screens
+   and centers it. "margin: 0 auto" = center horizontally. */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* Spacing between big sections. */
+.section {
+  padding-top: 88px;
+  padding-bottom: 40px;
+}
+
+.section h2 {
+  font-size: 42px;
+  margin-bottom: 36px;
+}
+
+/* The small uppercase label above headings. */
+.eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* Gray boxes standing in for images. Delete once you add photos. */
+.placeholder {
+  background: var(--placeholder);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  padding: 16px;
+}
+
+
+/* ---------- 3. HEADER ----------
+   "display: flex" lines children up in a row.
+   "justify-content: space-between" pushes them to opposite ends.
+   "flex-wrap: wrap" lets them drop to a new line on small screens. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--ink);
+  text-decoration: none;  /* removes the underline */
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 10px 0;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+
+/* ---------- 4. HERO ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  padding-top: 56px;
+  padding-bottom: 88px;
+}
+
+/* "flex: 999 1 520px" = grow a lot, shrink if needed, start at 520px wide.
+   This lets the text take most of the space next to the photo. */
+.hero-text {
+  flex: 999 1 520px;
+  display: flex;
+  flex-direction: column;  /* stack children vertically */
+  gap: 24px;
+}
+
+.hero h1 {
+  font-size: 60px;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 600px;
+}
+
+.headshot {
+  flex: 1 1 320px;
+  max-width: 400px;
+  aspect-ratio: 4 / 5;      /* keeps a portrait shape */
+  border-radius: 28px;
+  object-fit: cover;        /* crops a real photo neatly to the shape */
+}
+
+
+/* ---------- 5. BUTTONS ---------- */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.button {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 26px;
+  border-radius: 999px;    /* fully rounded "pill" shape */
+  text-decoration: none;
+  border: 2px solid var(--accent);
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.button-primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #FFFFFF;
+}
+
+.button-outline {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.button-outline:hover {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+
+/* ---------- 6. STATS BAR ----------
+   "display: grid" makes columns. "repeat(auto-fit, minmax(220px, 1fr))"
+   means: fit as many columns as possible, each at least 220px wide.
+   On a phone that becomes 1 column automatically — no extra code! */
+.stats {
+  background: var(--ink);
+  color: var(--background);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 15px;
+  color: #C9C9CF;
+}
+
+
+/* ---------- 7. PROJECT CARDS ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #E2E2DC;
+  border-radius: 22px;
+  overflow: hidden;          /* clips the image to the rounded corners */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* A little lift when you hover over a card. */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.card-image {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  object-fit: contain;      /* shows the whole image, no cropping */
+  background: #E3E7E3;      /* soft gray frame */
+  padding: 16px;            /* space between image and frame edge */
+}
+
+/* Add class="card-image full-bleed" to photos that should fill the whole space */
+.card-image.full-bleed {
+  object-fit: cover;
+  padding: 0;
+}
+
+.card-body {
+  padding: 24px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.card-tag {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card h3 {
+  font-size: 23px;
+}
+
+.card-body > p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.card-result {
+  color: var(--ink) !important;
+  font-size: 15px !important;
+  flex-grow: 1;
+}
+
+.card-link {
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+
+/* ---------- 8. ABOUT ---------- */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+}
+
+.about-heading {
+  flex: 1 1 380px;
+}
+
+.about-text {
+  flex: 999 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #33333A;
+}
+
+/* Turns the skills list into pills. "list-style: none" removes bullets. */
+.skills {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+
+
+/* ---------- 9. EXPERIENCE ---------- */
+.jobs {
+  border-top: 1px solid var(--line);
+}
+
+.job {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.job-dates {
+  flex: 0 0 200px;
+  font-size: 15px;
+  color: var(--muted);
+  padding-top: 4px;
+}
+
+.job > div {
+  flex: 999 1 400px;
+}
+
+.job h3 {
+  font-size: 21px;
+}
+
+.job-org {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.job p:not(.job-dates):not(.job-org) {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+
+/* ---------- 10. CONTACT & FOOTER ---------- */
+.contact {
+  background: var(--accent);
+  color: #FFFFFF;
+  margin-top: 56px;
+}
+
+.contact-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.contact h2 {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.contact-inner > div:first-child {
+  flex: 999 1 480px;
+}
+
+.contact-inner p {
+  font-size: 19px;
+  max-width: 560px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-links a {
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 6px 0;
+}
+
+.footer {
+  padding-top: 28px;
+  padding-bottom: 28px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+
+/* ---------- 11. PHONE SCREENS ----------
+   A "media query": the rules inside ONLY apply when the screen is
+   700px wide or less. Here we shrink big headings so they fit. */
+@media (max-width: 700px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .section h2,
+  .contact h2 {
+    font-size: 32px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;  /* one card per row */
+  }
+}
+/* ---------- CONTACT CALL-TO-ACTION ---------- */
+.contact-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.contact-eyebrow {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 8px;
+}
+
+.contact-cta h2 {
+  margin-bottom: 32px;
+}
+
+.contact-buttons {
+  justify-content: center;
+}
+
+/* Solid white button with maroon text */
+.button-light {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--accent);
+}
+
+.button-light:hover {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+/* White outline button */
+.button-outline-light {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.button-outline-light:hover {
+  background: #FFFFFF;
+  color: var(--accent);
+}
+.contact-email {
+  margin-top: 20px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+}
